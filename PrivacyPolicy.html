@@ -282,7 +282,7 @@
     <header>
       <div class="arch"><span>✷</span></div>
       <h1>Privacy Policy</h1>
-      <p class="sub">Nur Al-Quran · نور القرآن — version 1.6.0 · Last updated 5 November 2026</p>
+      <p class="sub">Nur Al-Quran · نور القرآن — version 1.9.2 · Last updated 4 December 2026</p>
       <a class="lang" href="PrivacyPolicy-ar.html" lang="ar" dir="rtl">العربية</a>
     </header>
 
@@ -294,6 +294,7 @@
           <li><span class="tick">✓</span><span><strong>If you sign in, your own record is stored on our server</strong> — prayers, fasting, reading progress, hifz, khatma membership and the text of your reflections — so it can reach your other devices. It is held in the European Union and is not used for anything else.</span></li>
           <li><span class="tick">✓</span><span><strong>You can delete the account and everything in it from inside the app</strong>, in one step, with no email and no waiting.</span></li>
           <li><span class="tick">✓</span><span><strong>No analytics, no tracking, no advertising.</strong> There is no tracking SDK of any kind in the app, and nothing to opt out of.</span></li>
+          <li><span class="tick">✓</span><span><strong>A crash report is sent when the app stops unexpectedly</strong> — the error, the version, your OS, and a short trail reduced to screen shapes, a mushaf page number and a country code. No identifier, no coordinates, no text you read or typed. Nothing is sent while the app is working. See section 6.</span></li>
           <li><span class="tick">✓</span><span><strong>Background Live Activity updates are optional.</strong> In builds that include the service, enabling the setting sends your city label, time zone and prayer schedule with ActivityKit tokens to our configured service. It does not send your coordinates to that service.</span></li>
           <li><span class="tick">✓</span><span><strong>No name, account or advertising ID is sent.</strong> The optional feature uses a random installation ID only to associate its schedule and ActivityKit tokens with this installation.</span></li>
           <li><span class="tick">✓</span><span><strong>No AI features.</strong> Nothing you read or search is sent to any AI service.</span></li>
@@ -489,7 +490,10 @@
         </p>
         <ul>
           <li><code>api.alquran.cloud</code> and <code>alquran.api.islamic.network</code> — Qur'an text, translations and search</li>
-          <li><code>cdn.jsdelivr.net</code> — tafsir text</li>
+          <li><code>cdn.jsdelivr.net</code> — tafsir text, and the mosque list for one
+              country (a two-letter country code, and nothing else — no coordinates)</li>
+          <li><code>quranenc.com</code> — translations of the meanings, when you have chosen a
+              translation language</li>
           <li><code>api.quran.com</code> — the reciter catalogue</li>
           <li><code>api.quranpedia.net</code> — ayah study material</li>
           <li><code>download.quranicaudio.com</code>, <code>mp3quran.net</code>, <code>media.way2quran.com</code> — recitation audio</li>
@@ -555,10 +559,32 @@
       <div class="card">
         <h2>6. Crash reports and diagnostics</h2>
         <p>
-          <strong>None are collected.</strong> If the App hits an error it recovers on your
-          device and writes the detail to the local device log. There is no crash-reporting
-          service in the App — no Crashlytics, no Sentry, nothing — and no diagnostic data is
-          transmitted.
+          <strong>When the App stops unexpectedly, we receive a crash report.</strong> It is
+          delivered through <a href="https://sentry.io/privacy/">Sentry</a> (Functional
+          Software, Inc.), which handles it as our data processor and stores it in the
+          European Union. Nothing is sent while the App is working normally, and there is no
+          analytics, advertising or tracking service in the App at all.
+        </p>
+        <p>
+          A report carries the error and where in the code it happened, the App's version and
+          build number, your operating system and its version — and a short trail of the last
+          few things the App did, reduced to a fixed vocabulary before it leaves your device:
+          the shape of the screen you were on (<code>/surah/18</code> keeps its number,
+          <code>/search/…</code> does not keep what you typed), the mushaf page number and
+          surah you had open, whether recitation was playing or paused and of which surah,
+          whether the App had just been opened or backgrounded, which widget was last drawn,
+          and — on the nearest-mosques screen — the two-letter code of the country whose
+          mosque list was being read.
+        </p>
+        <p>
+          <strong>What a report never carries:</strong> your name or email, your account, any
+          advertising or device identifier, your coordinates or city, anything you typed into
+          search, and no text of any ayah, dhikr, tafsir or reflection. The installation
+          identifier that the reporting library would normally attach is deleted from every
+          report before it is sent, as are the request addresses, your device's name and
+          everything else the library would have included. Sentry is configured not to store
+          the IP address of the connection. We keep reports for no more than 90 days and use
+          them only to find and fix the fault.
         </p>
         <p>
           Apple and Google may still collect their own crash data at the operating-system level
@@ -578,19 +604,19 @@
         <h3>Optional background Prayer Live Activity updates</h3>
         <p>
           In a build configured with the service, you can enable this in Prayer &amp; Adhkar
-          reminder settings. It is <strong>off until you turn it on</strong>. The service receives
+          reminder settings. It is <strong>on unless you turn it off</strong>. The service receives
           a random installation ID, an authentication secret (stored only as a one-way hash, so
           the stored copy cannot be used to impersonate you), ActivityKit push tokens, your
-          city-level label, time zone, app language and a two-day localized prayer schedule.
+          city-level label, time zone, app language and a localized prayer schedule covering the
+          week ahead.
           <strong>Your coordinates are never sent to it</strong>, and it holds nothing else — no
           name, no account, no advertising identifier, no reading history. It is hosted in the
           <strong>European Union (Ireland)</strong>, on Supabase infrastructure that encrypts
           stored data at rest; from there it reaches Apple's push servers and nowhere else.
           It deletes the record when you turn
-          the setting off, and a record not heard from for 48 hours is deleted automatically,
-          because the schedule it holds covers two days and has by then run out. If you are
-          offline when you turn it off, deletion is retried while the app can reach the service
-          and on the next launch.
+          the setting off, and a record not heard from for 48 hours is deleted automatically. If
+          you are offline when you turn it off, deletion is retried while the app can reach the
+          service and on the next launch.
         </p>
         <p>
           What it does with all of that is narrow: at each prayer event in the schedule you
@@ -600,10 +626,15 @@
         </p>
         <p>
           iOS ends a Live Activity roughly eight hours after it starts, so the service hands over
-          to a fresh one at 7 hours 45 minutes and can do so a few times per uploaded schedule.
-          Open the app at least every two days to refresh that schedule; once it runs out, the
-          banner says so and nothing further is sent. APNs delivery, network access, ActivityKit
-          permissions and Apple's update limits can all affect delivery.
+          to a fresh one at 7 hours 45 minutes, and again at the end of each day, using the
+          ActivityKit push-to-start token. That is what keeps the banner on the Lock Screen
+          through every prayer without the app being opened. It can only do so while it still has
+          schedule left, so once the uploaded week runs out the banner is ended and nothing
+          further is sent until you next open the app. On iOS 16, and on 17.0 and 17.1, there is
+          no push-to-start token and the service cannot start a banner at all: there the app
+          restores it when you next open it, or on its next background refresh. APNs delivery,
+          network access, ActivityKit permissions and Apple's update limits can all affect
+          delivery.
         </p>
         <h3>Android: “Alarms &amp; reminders”</h3>
         <p>
@@ -651,7 +682,9 @@
           If you enable background Prayer Live Activity updates, you can remove the service's
           installation record by turning that setting off while online. The service retains no
           name or account profile. Its encrypted schedule and tokens are deleted on opt-out or
-          after 48 hours without an app or token update. Other data described in section 5 stays
+          after 48 hours without an app or token update; a phone whose banner is being handed over
+          contacts the service every few hours, so that window is reached only once it has
+          genuinely gone quiet. Other data described in section 5 stays
           on your device; clear it in Settings or uninstall the App.
         </p>
         <p>
