@@ -298,7 +298,7 @@
           <li><span class="tick">✓</span><span><strong>Background Live Activity updates are on unless you turn them off</strong> (iPhone only). While they are on, the app sends your city label, time zone and prayer schedule with ActivityKit tokens to our configured service. It does not send your coordinates to that service.</span></li>
           <li><span class="tick">✓</span><span><strong>No name, account or advertising ID is sent.</strong> That feature uses a random installation ID only to associate its schedule and ActivityKit tokens with this installation.</span></li>
           <li><span class="tick">✓</span><span><strong>No AI features.</strong> Nothing you read or search is sent to any AI service.</span></li>
-          <li><span class="tick">✓</span><span><strong>Only approximate coordinates leave the device</strong> — rounded to about 1.1&nbsp;km first — and they go for prayer-time calculation and city lookup, and to the Malaysia zone resolver only when that method is selected. The Live Activity service receives a city label, not coordinates.</span></li>
+          <li><span class="tick">✓</span><span><strong>From version 1.11.0, only approximate coordinates leave the device</strong> — rounded to about 1.1&nbsp;km first — and they go for prayer-time calculation and city lookup, and to the Malaysia zone resolver only when that method is selected. Versions up to 1.10.2 give your exact location to the phone's own city lookup, run by Apple, or usually Google on Android. The Live Activity service receives a city label, not coordinates.</span></li>
         </ul>
       </div>
 
@@ -363,6 +363,15 @@
                   city-level answer is kept</td>
               </tr>
               <tr>
+                <td>The phone's own city lookup, run by Apple on iPhone, and usually by Google on
+                  Android</td>
+                <td>Your latitude and longitude. <strong>From version 1.11.0 they are rounded to
+                  about 1.1&nbsp;km first. Versions up to 1.10.2 give it your exact
+                  location</strong></td>
+                <td>To find your city and country. The country sets the usual calculation method
+                  there</td>
+              </tr>
+              <tr>
                 <td><code>mpt-server.vercel.app</code></td>
                 <td>Your latitude and longitude <strong>rounded to about 1.1&nbsp;km</strong></td>
                 <td><strong>Only if you use the Malaysia calculation method</strong> — to find
@@ -372,7 +381,7 @@
           </table>
         </div>
         <p>
-          These requests carry <strong>no name, no account and no identifier</strong> — nothing
+          To these requests the App adds <strong>no name, no account and no identifier</strong> — nothing
           that ties the coordinates to you or to your other requests. Like any web request, they
           do reveal your IP address to the service you are contacting. Each service handles what
           it receives under its own privacy policy, and we have no access to their records.
