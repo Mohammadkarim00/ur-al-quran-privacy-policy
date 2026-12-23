@@ -282,7 +282,7 @@
     <header>
       <div class="arch"><span>✷</span></div>
       <h1>Privacy Policy</h1>
-      <p class="sub">Nur Al-Quran · نور القرآن — version 1.9.2 · Last updated 4 December 2026</p>
+      <p class="sub">Nur Al-Quran · نور القرآن — version 1.11.0 · Last updated 23 December 2026</p>
       <a class="lang" href="PrivacyPolicy-ar.html" lang="ar" dir="rtl">العربية</a>
     </header>
 
@@ -291,14 +291,14 @@
         <h2>The short version</h2>
         <ul class="summary">
           <li><span class="tick">✓</span><span><strong>An account is optional, and nothing needs one.</strong> Every feature works without signing in. If you do sign in with Apple or Google, it is so your record survives a new phone.</span></li>
-          <li><span class="tick">✓</span><span><strong>If you sign in, your own record is stored on our server</strong> — prayers, fasting, reading progress, hifz, khatma membership and the text of your reflections — so it can reach your other devices. It is held in the European Union and is not used for anything else.</span></li>
-          <li><span class="tick">✓</span><span><strong>You can delete the account and everything in it from inside the app</strong>, in one step, with no email and no waiting.</span></li>
+          <li><span class="tick">✓</span><span><strong>Your own record is stored on our server, even if you do not sign in</strong> — prayers, fasting, reading progress, hifz, khatma membership and the text of your reflections. Without signing in it is kept under an anonymous account with no name and no email; signing in lets it reach your other devices. It is held in the European Union and is not used for anything else.</span></li>
+          <li><span class="tick">✓</span><span><strong>You can delete the account and everything in it from inside the app</strong>, signed in or not, in one step, with no email and no waiting.</span></li>
           <li><span class="tick">✓</span><span><strong>No analytics, no tracking, no advertising.</strong> There is no tracking SDK of any kind in the app, and nothing to opt out of.</span></li>
-          <li><span class="tick">✓</span><span><strong>A crash report is sent when the app stops unexpectedly</strong> — the error, the version, your OS, and a short trail reduced to screen shapes, a mushaf page number and a country code. No identifier, no coordinates, no text you read or typed. Nothing is sent while the app is working. See section 6.</span></li>
-          <li><span class="tick">✓</span><span><strong>Background Live Activity updates are optional.</strong> In builds that include the service, enabling the setting sends your city label, time zone and prayer schedule with ActivityKit tokens to our configured service. It does not send your coordinates to that service.</span></li>
-          <li><span class="tick">✓</span><span><strong>No name, account or advertising ID is sent.</strong> The optional feature uses a random installation ID only to associate its schedule and ActivityKit tokens with this installation.</span></li>
+          <li><span class="tick">✓</span><span><strong>An error report is sent when something goes wrong</strong>, whether the app stops or keeps working — the error, the version, your OS, and a short trail reduced to screen shapes, a mushaf page number and a country code. From version 1.11.0 it holds no identifier, no coordinates and no text you read or typed, and nothing is sent when there is no error. Versions 1.9.0 to 1.10.2 send more. See section 6.</span></li>
+          <li><span class="tick">✓</span><span><strong>Background Live Activity updates are on unless you turn them off</strong> (iPhone only). While they are on, the app sends your city label, time zone and prayer schedule with ActivityKit tokens to our configured service. It does not send your coordinates to that service.</span></li>
+          <li><span class="tick">✓</span><span><strong>No name, account or advertising ID is sent.</strong> That feature uses a random installation ID only to associate its schedule and ActivityKit tokens with this installation.</span></li>
           <li><span class="tick">✓</span><span><strong>No AI features.</strong> Nothing you read or search is sent to any AI service.</span></li>
-          <li><span class="tick">✓</span><span><strong>Only approximate coordinates leave the device</strong> — rounded to about 1.1&nbsp;km first — and they go for prayer-time calculation and city lookup, and to the Malaysia zone resolver only when that method is selected. The optional ActivityKit service receives a city label, not coordinates.</span></li>
+          <li><span class="tick">✓</span><span><strong>Only approximate coordinates leave the device</strong> — rounded to about 1.1&nbsp;km first — and they go for prayer-time calculation and city lookup, and to the Malaysia zone resolver only when that method is selected. The Live Activity service receives a city label, not coordinates.</span></li>
         </ul>
       </div>
 
@@ -386,8 +386,8 @@
           Your last known coordinates and city label are also <strong>stored on your device</strong>,
           so prayer times and widgets work without a lookup every time — including inside the
           iOS App Group and Android shared preferences that the widgets read from. The app sends
-          coordinates to the external services listed above when it needs their response. If you
-          separately enable background Prayer Live Activity updates, the configured service gets
+          coordinates to the external services listed above when it needs their response. While
+          background Prayer Live Activity updates are on, their service gets
           only the city label, time zone and localized prayer schedule, never latitude or longitude.
         </p>
       </div>
@@ -398,12 +398,12 @@
           The App can be used from start to finish <strong>without an account</strong>. Nothing is
           behind a sign-in: the Qur'an, tafsir, recitation, prayer times, the Qibla, adhkar, your
           khatma and your prayer record all work on a device that has never signed in. On first
-          launch the App creates an <em>anonymous</em> account for itself so that your record has
-          somewhere to live; it carries no name, no email and nothing that identifies you.
+          launch the App creates an <em>anonymous</em> account for itself, and your record is stored
+          under it on our server; it carries no name and no email.
         </p>
         <p>
           You may sign in with <strong>Apple</strong> or <strong>Google</strong>, and the only
-          reason to is this: an anonymous record lives on one device, and signing in lets it
+          reason to is this: an anonymous record can be opened from one device only, and signing in lets it
           follow you to a new phone. When you do, the anonymous record you already have is joined
           to the account rather than replaced.
         </p>
@@ -458,6 +458,18 @@
           group for any of it to appear.
         </p>
 
+        <h3>Taraweeh with your imam</h3>
+        <p>
+          An imam who creates a plan stores it on our server: where the recitation starts, how it
+          is divided over the nights and the rak'at, which nights are done, and the mosque's name
+          and city if the imam chooses to write them. Anyone who has the plan's code can see it.
+          The time of Taraweeh, if the imam sets one, stays on the imam's own phone. If you follow
+          a plan, the list of plans you follow is kept with your own record, and neither the imam
+          nor anyone else can see that you follow it. To stop codes from being guessed, the server
+          notes that a code was tried and whether it was right, not the code, and clears notes more
+          than an hour old as codes are looked up.
+        </p>
+
         <h3>Where it is stored</h3>
         <p>
           On <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, in the
@@ -508,9 +520,9 @@
         <h2>5. What stays on your device</h2>
         <p>
           Whether or not you sign in, the App keeps a working copy of everything on your device,
-          and it is what the App reads from. What a signed-in account adds is a <em>second</em>
-          copy on the server, described in section 3 — the two are kept in step. The settings and
-          caches below never leave the device at all. The optional background Prayer Live
+          and it is what the App reads from. A <em>second</em>
+          copy is kept on the server, described in section 3, and the two are kept in step. The settings and
+          caches below never leave the device at all. The background Prayer Live
           Activity feature has a separate, limited data flow described below.
         </p>
         <div class="table-scroll">
@@ -557,33 +569,60 @@
       </div>
 
       <div class="card">
-        <h2>6. Crash reports and diagnostics</h2>
+        <h3>The microphone</h3>
         <p>
-          <strong>When the App stops unexpectedly, we receive a crash report.</strong> It is
+          One feature uses it: the automatic mode of “Recite to review”, which follows your
+          recitation of a page from memory. It listens only after you press start, and it stops
+          when you finish, when the App leaves the screen or when the phone locks. The sound is
+          turned into letters on the device by a model inside the App, from a buffer of a few
+          seconds in memory. It is never recorded, never saved and never sent. What is kept is the
+          result: the page and the words you missed, in your own hifz review. You can refuse the
+          permission and use the other two modes.
+        </p>
+
+        <h2>6. Error reports and diagnostics</h2>
+        <p>
+          <strong>When something goes wrong in the App, we receive a report.</strong> That is
+          when the App stops unexpectedly, and also when an error happens while it keeps
+          working: for example, a reminder that could not be saved, or a screen that stops
+          responding for a few seconds. A report is sent by itself, at once or the next time the
+          App opens, and there is no setting that turns it off. It is
           delivered through <a href="https://sentry.io/privacy/">Sentry</a> (Functional
           Software, Inc.), which handles it as our data processor and stores it in the
-          European Union. Nothing is sent while the App is working normally, and there is no
-          analytics, advertising or tracking service in the App at all.
+          European Union. From version 1.11.0, nothing is sent when there is no error. There is
+          no analytics, advertising or tracking service in the App at all.
         </p>
         <p>
-          A report carries the error and where in the code it happened, the App's version and
-          build number, your operating system and its version — and a short trail of the last
-          few things the App did, reduced to a fixed vocabulary before it leaves your device:
-          the shape of the screen you were on (<code>/surah/18</code> keeps its number,
+          A report carries the error, its technical message and where in the code it happened,
+          the App's version and build number, your operating system and its version, and a short
+          trail of the last few things the App did, reduced to a fixed vocabulary before it leaves
+          your device: the shape of the screen you were on (<code>/surah/18</code> keeps its number,
           <code>/search/…</code> does not keep what you typed), the mushaf page number and
           surah you had open, whether recitation was playing or paused and of which surah,
           whether the App had just been opened or backgrounded, which widget was last drawn,
-          and — on the nearest-mosques screen — the two-letter code of the country whose
-          mosque list was being read.
+          whether a card you shared was made, and on the nearest-mosques screen the two-letter
+          code of the country whose mosque list was being read.
         </p>
         <p>
-          <strong>What a report never carries:</strong> your name or email, your account, any
-          advertising or device identifier, your coordinates or city, anything you typed into
-          search, and no text of any ayah, dhikr, tafsir or reflection. The installation
-          identifier that the reporting library would normally attach is deleted from every
-          report before it is sent, as are the request addresses, your device's name and
-          everything else the library would have included. Sentry is configured not to store
-          the IP address of the connection. We keep reports for no more than 90 days and use
+          <strong>From version 1.11.0, a report does not carry:</strong> your name or email, your
+          account, any advertising or device identifier, your phone's name or model, your
+          coordinates or city, the web addresses the App contacted, anything you typed into
+          search, or the text of any ayah, dhikr, tafsir or reflection. These are removed on your
+          device before the report is sent.
+        </p>
+        <p>
+          <strong>Versions 1.9.0 to 1.10.2 send more than that.</strong> Each time you open and
+          leave the App, they send the time, how long it was open, the version, and a random
+          identifier for this installation. When the fault is in the phone's own part of the
+          App, their report also carries that identifier, details about your phone
+          such as its model, language, region, memory and screen size, and the last web addresses the App contacted. Those addresses
+          can include your location rounded to about 1.1&nbsp;km, and the number of your account
+          or of a group khatma. They never include your name, your email, or the text of your
+          reflections. Updating to 1.11.0 stops all of this.
+        </p>
+        <p>
+          Like any connection, a report reaches Sentry from your IP address; Sentry is
+          configured not to store it. We keep reports for no more than 90 days and use
           them only to find and fix the fault.
         </p>
         <p>
@@ -598,13 +637,13 @@
         <p>
           Notification permission is used to tell you when a prayer time arrives and when the
           morning and evening adhkar windows open. Notifications are scheduled
-          <strong>on your device</strong>. The optional Prayer Live Activity setting uses ActivityKit
+          <strong>on your device</strong>. The Prayer Live Activity uses ActivityKit
           pushes only to refresh its Lock Screen presentation; it does not send adhan alerts.
         </p>
-        <h3>Optional background Prayer Live Activity updates</h3>
+        <h3>Background Prayer Live Activity updates</h3>
         <p>
-          In a build configured with the service, you can enable this in Prayer &amp; Adhkar
-          reminder settings. It is <strong>on unless you turn it off</strong>. The service receives
+          This is <strong>on unless you turn it off</strong> in the Prayer &amp; Adhkar
+          reminder settings, and it is on iPhone only. The service receives
           a random installation ID, an authentication secret (stored only as a one-way hash, so
           the stored copy cannot be used to impersonate you), ActivityKit push tokens, your
           city-level label, time zone, app language and a localized prayer schedule covering the
@@ -639,10 +678,10 @@
         <h3>Android: “Alarms &amp; reminders”</h3>
         <p>
           On Android 12 and later the App uses the <code>SCHEDULE_EXACT_ALARM</code> permission so
-          the adhan arrives at the right minute rather than whenever the system next gets around
-          to it. If you turn it off, the App keeps working and the adhan still arrives — just not
-          exactly on time. The App explains this on its own screen, in Settings → “Adhan on
-          time”. The App does <strong>not</strong> use <code>USE_EXACT_ALARM</code>, the permission
+          the adhan alert arrives at the right minute rather than whenever the system next gets around
+          to it. If you turn it off, the App keeps working and the adhan alert still arrives — just not
+          exactly on time. The App explains this on its own screen, in Settings → “Adhan alerts
+          on time”. The App does <strong>not</strong> use <code>USE_EXACT_ALARM</code>, the permission
           that cannot be revoked.
         </p>
       </div>
@@ -659,13 +698,14 @@
           which is joined by a six-character code given out by whoever started it. Inside a group
           a member sees only a chosen display name and which juz each person took — there is no
           messaging, no photographs and no free text shared between members. A parent or guardian
-          who would rather none of that applied can simply not sign in; every other part of the
-          App works the same way without it.
+          who would rather none of that applied can simply not join a group and not sign in; every
+          other part of the App works the same way. The record is still kept under an anonymous
+          account, and can be deleted at any time.
         </p>
         <p>
-          The optional background Live Activity feature may transmit a city-level location,
-          prayer schedule and installation identifier when enabled. A parent or guardian can
-          leave it off or turn it off at any time. If you have a concern about a child's data,
+          The background Live Activity feature sends a city-level location,
+          prayer schedule and installation identifier while it is on. A parent or guardian can
+          turn it off at any time. If you have a concern about a child's data,
           please write to us.
         </p>
       </div>
@@ -673,14 +713,14 @@
       <div class="card">
         <h2>9. Your rights</h2>
         <p>
-          <strong>If you have an account, you can delete it and everything in it from inside the
+          <strong>Signed in or not, you can delete your account and everything in it from inside the
           App</strong> — Settings → Account → “Delete account and all data”. It is immediate and
           it is complete: the account, the server rows and the local copy. You do not need to ask
           us, and there is nothing we keep back.
         </p>
         <p>
-          If you enable background Prayer Live Activity updates, you can remove the service's
-          installation record by turning that setting off while online. The service retains no
+          You can remove the service's
+          installation record by turning background Prayer Live Activity updates off while online. The service retains no
           name or account profile. Its encrypted schedule and tokens are deleted on opt-out or
           after 48 hours without an app or token update; a phone whose banner is being handed over
           contacts the service every few hours, so that window is reached only once it has
